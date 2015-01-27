@@ -2,7 +2,7 @@
 
 Thinreports は今もこれからも無償で提供されます。Thinreports の開発やその他の活動は、コミュニティメンバーによるボランティア活動です。もし Thinreports をお使いで気に入ったなら、ぜひ何らかの形で貢献していただけると嬉しいです。
 
-## Thinreports ライブラリへ貢献する
+## Thinreports の開発へ貢献する
 
 もしあなたが [Editor](https://github.com/thinreports/thinreports-editor) や [Generator](https://github.com/thinreports/thinreports-generator) などの Thinreports ライブラリでバグや提案をお持ちなら、以下の方法で貢献することができます。
 
