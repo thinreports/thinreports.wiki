@@ -2,7 +2,7 @@ Thinreports is, and always will be, provided free of charge. Any activity of Thi
 
 ## Contributing to Thinreports libraries
 
-If you have a bug or suggestions on Thinreports library such as Editor and Generator, we would like you to contribute in the following ways:
+If you have a bug or suggestions on Thinreports library such as [Editor](https://github.com/thinreports/thinreports-editor) and [Generator](https://github.com/thinreports/thinreports-generator), we would like you to contribute in the following ways:
 
   * Report bugs, post your suggestions
   * Send your patchs by Pull Request
