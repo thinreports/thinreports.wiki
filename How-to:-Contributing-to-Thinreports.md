@@ -1,0 +1,32 @@
+Thinreports is, and always will be, provided free of charge. Any activity of Thinreports is voluntary activity by member of Thinreports.org community. If you use Thinreports and like it, please consider the contribution by all means.
+
+## Contributing to Thinreports libraries
+
+If you have a bug or suggestions on Thinreports library such as Editor and Generator, we would like you to contribute in the following ways:
+
+  * Report bugs, post your suggestions
+  * Send your patchs by Pull Request
+
+Please see the Guides for each library for further details:
+
+  * [**How to Contribute to Editor**](https://github.com/thinreports/thinreports-editor#contributing)
+  * [**How to Contribute to Generator**](https://github.com/thinreports/thinreports-generator#contributing)
+
+## Contributing to Thinreports Documentation
+
+Thinreports official documentation is published at www.thinreports.org/documentation/. We would like you to contribute in the following ways:
+
+  * Report mistakes, post your suggestions
+  * **Improve quality of translation**
+
+Please see the following Guide for further details:
+
+  * [**How to Contribute to Thinreports Documentation**](https://github.com/thinreports/documentation#contributing-to-thinreports-documentation)
+
+## Contributing to Discussion Group
+
+Thinreports official Discussion Group is [here](https://groups.google.com/forum/?hl=ja#!forum/thinreports). If you have not registered yet, please consider the registration!
+
+  * Post your ProTips of Thinreports
+  * Post your questions
+  * Answer the questions
