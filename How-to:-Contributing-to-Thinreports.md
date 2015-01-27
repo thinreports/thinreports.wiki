@@ -16,12 +16,18 @@ Please see the Guides for each library for further details:
 
 Thinreports official documentation is published at www.thinreports.org/documentation/. We would like you to contribute in the following ways:
 
-  * Report mistakes, post your suggestions
-  * **Improve quality of translation**
+  * Thinreports Documentation
+    * Report mistakes, post your suggestions
+    * **Improve quality of translation**
 
-Please see the following Guide for further details:
+  * Thinreports Examples
+    * Report mistakes of [Examples](https://github.com/thinreports/thinreports-examples), request an example you need
+    * Send your example by Pull Request
+
+Please see the following Guides for further details:
 
   * [**How to Contribute to Thinreports Documentation**](https://github.com/thinreports/documentation#contributing-to-thinreports-documentation)
+  * [**How to Contribute to Thinreports Examples**](https://github.com/thinreports/thinreports-examples)
 
 ## Contributing to Discussion Group
 
