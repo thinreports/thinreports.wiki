@@ -357,9 +357,9 @@ SHAPE-->
 |format             |簡易書式設定                             |                                                                              |                           |0    |
 |base               |基本書式 ※ `{value}` に値が埋め込まれる |**_BLANK_**, ANY                                                              |                           |1    |
 |type               |書式種別                                 |**_BLANK_**, datetime, number, padding                                        |                           |2    |
-|datetime           |[日付時刻関連の書式設定を参照](#Datetime)|                                                                              |type == 'datetime' のみ存在|2    |
-|number             |[数値関連の書式設定を参照](#Number)      |                                                                              |type == 'number' のみ存在  |2    |
-|padding            |[文字詰め関連の書式設定を参照](#Padding) |                                                                              |type == 'padding' のみ存在 |2    |
+|datetime           |[日付時刻関連の書式設定を参照](#datetime)|                                                                              |type == 'datetime' のみ存在|2    |
+|number             |[数値関連の書式設定を参照](#number)      |                                                                              |type == 'number' のみ存在  |2    |
+|padding            |[文字詰め関連の書式設定を参照](#padding) |                                                                              |type == 'padding' のみ存在 |2    |
 
 #### Datetime
 
@@ -392,11 +392,11 @@ SHAPE-->
 |page-header-enabled|ページヘッダーの有無                                      |**_true_**, false|0    |
 |page-footer-enabled|ページフッターの有無                                      |**_true_**, false|0    |
 |footer-enabled     |フッターの有無                                            |**_true_**, false|0    |
-|header             |[ヘッダー情報を参照](#Header)                             |                 |0    |
-|page-header        |[ページヘッダー情報を参照](PageHeader)                    |                 |0    |
-|detail             |[詳細部を参照](#Detail)                                   |                 |0    |
-|page-footer        |[ページフッター（各ページの末尾に表示）を参照](PageFooter)|                 |0    |
-|footer             |[リストフッター（最終行の末尾に表示）を参照](Footer)      |                 |0    |
+|header             |[ヘッダー情報を参照](#header)                             |                 |0    |
+|page-header        |[ページヘッダー情報を参照](#page-header)                    |                 |0    |
+|detail             |[詳細部を参照](#detail)                                   |                 |0    |
+|page-footer        |[ページフッター（各ページの末尾に表示）を参照](#page-footer)|                 |0    |
+|footer             |[リストフッター（最終行の末尾に表示）を参照](#footer)      |                 |0    |
 |sections           |未実装                                                    |                 |0    |
 |svg                |帳票Parse時に作成される実際のSVG定義                      |                 |0    |
 |tag                |SVGタグ名g固定                                            |                 |1    |
