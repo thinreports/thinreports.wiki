@@ -59,7 +59,7 @@
 |config       |レイアウトの設定情報                           |     |                                                                   |0    |
 |title        |帳票のタイトル                                 |     |                                                                   |1    |
 |page         |[Page設定を参照](#page)                        |     |                                                                   |1    |
-|svg          |レイアウト情報<br>Editorで作成したSVGレイアウト|     |                                                                   |0    |
+|svg          |[[Spec: Layout Shape Structure]] を参照        |     |                                                                   |0    |
 |state        |状態の保存                                     |     |                                                                   |0    |
 |layout-guide |[レイアウトガイド情報を参照](#layout-guide)    |Array|                                                                   |1    |
 
@@ -82,7 +82,3 @@
 |-------------|-----------------------------|------|---------|-----|
 |type         |レイアウトガイドの種類(横/縦)|x, y  |         |2    |
 |position     |レイアウトガイドの位置       |number|         |2    |
-
-## NOTE
-
-* layout内のSVGは、 `<svg>` タグ及び、 `<g class="canvas">` グループのみを保存する。
