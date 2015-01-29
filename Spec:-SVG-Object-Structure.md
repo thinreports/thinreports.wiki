@@ -1,4 +1,4 @@
-## Attributesの必須規則
+## Notation rules for Attribute
 
 |種類|仕様書上の書式|処理上の動作                                      |
 |----|:------------:|--------------------------------------------------|
@@ -57,7 +57,7 @@
 |x-inline-format      |インラインスタイルの許可      |true,  **_false_**                      |               |
 |id                   |Shapeの内部識別ID             | "goog_000000000"                       |               |
 
-### TextLine: `<text/>`
+### Text Line: `<text/>`
 
 |Attribute       |Description                   |Value                |Condition      |
 |----------------|------------------------------|---------------------|---------------|
@@ -287,7 +287,7 @@
 |image-rendering      |画像描画方法(品質を重視)                                   | **_optimizeQualityで固定_** |                   |
 |preserveAspectRatio  |縦横比を維持する(均等な拡縮を強制しない)                   | **_noneで固定_**            |                   |
 
-## PageNumber
+## Page Number
 
 ### Container : `<g/>`
 
