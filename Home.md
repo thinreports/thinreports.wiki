@@ -10,6 +10,17 @@ Please see [**README**](https://github.com/thinreports/thinreports/blob/master/R
 
 ## Development Notes
 
-In preparation :construction:
+### Specifications
 
-We will publish here the internal specification of Thinreports.
+#### Editor
+
+* Output File
+  * [[Layout Document Structure|Spec: Layout Document Structure]]
+  * [[Layout File Structure|Spec: Layout File Structure]]
+    * [[Shape structure of the Layout File|Spec: Layout Shape Structure]]
+* Internal
+  * [[SVG Object Structure|Spec: SVG Object Structure]]
+    * [[Text Base Line|Spec: Text Base Line]]
+  * [[Key Event|Spec:-Key-Event]]
+* UI
+  * [[Property|Spec: Property UI]]
