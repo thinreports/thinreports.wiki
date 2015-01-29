@@ -1,11 +1,24 @@
-## 構造の定義と規約
+## NOTE
 
-|Name     |Structure             |不要な場合        |条件                   |
-|---------|----------------------|------------------|-----------------------|
-|Section  |"section-name": { … }|"section_name": {}|Section自体が不要なとき|
-|Attribute|"attribute-name":"…" |None              |値 = Null or undefined |
+* This specification has been written about the svg in [[Spec:-Layout-File-Structure#structures]]
+* `svg` の値としては `<svg>` タグと `<g class="canvas">` グループのみ保存する。
+  * e.g. `"<svg ...><g class=\"canvas\"><!--SHAPE{ ... }SHAPE--><!--LAYOUT<rect ... ></rect>LAYOUT--></g></svg>"`
 
-## Shapeの構造定義と階層
+## SHAPE
+
+* [Generator](https://github.com/thinreports/thinreports-generator) で利用する情報
+  * IDが設定されている図形のみ作成する
+
+### Rules
+
+|Structure                       |Description                           |
+|--------------------------------|--------------------------------------|
+|`<!--SHAPE{`                    |定義領域の開始                        |
+|`Section or Attribute`          |[Structureを参照](#structure)         |
+|`}SHAPE-->`                     |定義領域の終了                        |
+
+
+### Level
 
 |Structure   |Description|
 |:-----------|:----------|
@@ -24,27 +37,18 @@
 }SHAPE-->
 ```
 
-## Original Shapeの構造定義
+* 実際は、`<!--SHAPE{ ... }SHAPE-->`中に一切の改行を含めない
 
-|Structure                           |Description                           |
-|------------------------------------|--------------------------------------|
-|`<!--LAYOUT`                        |ShapeのLayout定義領域の開始           |
-|`<g or rect or ellipse or line ...>`|ShapeのLayout定義 (オリジナルそのまま)|
-|`LAYOUT-->`                         |ShapeのLayout定義領域の終了           |
+### Structure
 
-### NOTE
+#### Rules
 
-実際は、`<!--LAYOUT...LAYOUT-->`中に一切の改行を含めない。
+|Name     |Structure             |不要な場合        |条件                   |
+|---------|----------------------|------------------|-----------------------|
+|Section  |"section-name": { … }|"section_name": {}|Section自体が不要なとき|
+|Attribute|"attribute-name":"…" |None              |値 = Null or undefined |
 
-**example**
-
-```
-<!--LAYOUT<g class=\"s-tblock\" ... >...</g>LAYOUT-->
-```
-
-## Structure
-
-### Basic
+#### Basic
 
 ```javascript
 <!--SHAPE
@@ -64,7 +68,7 @@
 SHAPE-->
 ```
 
-### Image
+#### Image
 
 ```javascript
 <!--SHAPE
@@ -85,7 +89,7 @@ SHAPE-->
 SHAPE-->
 ```
 
-### Text
+#### Text
 
 ```javascript
 <!--SHAPE
@@ -116,7 +120,7 @@ SHAPE-->
 SHAPE-->
 ```
 
-### Image Block
+#### Image Block
 
 ```javascript
 <!--SHAPE
@@ -144,7 +148,7 @@ SHAPE-->
 SHAPE-->
 ```
 
-### Text Block
+#### Text Block
 
 ```javascript
 <!--SHAPE
@@ -197,7 +201,7 @@ SHAPE-->
 SHAPE-->
 ```
 
-### List
+#### List
 
 ```javascript
 <!--SHAPE
@@ -273,7 +277,7 @@ SHAPE-->
 SAHPE-->
 ```
 
-### Page Number
+#### Page Number
 
 ```javascript
 <!--SHAPE
@@ -301,9 +305,9 @@ SAHPE-->
 SHAPE-->
 ```
 
-## Description
+### Description
 
-### Basic
+#### Basic
 
 |Structure          |Description                                                     |Value                                                                          |Depth|
 |-------------------|----------------------------------------------------------------|-------------------------------------------------------------------------------|-----|
@@ -316,13 +320,13 @@ SHAPE-->
 |attrs              |SVGタグの属性                                                   |                                                                               |1    |
 |svgAttrKey         |必要最小限の属性のみ。描画される際に不要な属性は含めてはならない|                                                                               |2    |
 
-### Image
+#### Image
 
 |Structure          |Description     |Value            |Depth|
 |-------------------|----------------|-----------------|-----|
 |background         |背景へ（未実装）|**_false_**, true|0    |
 
-### Text
+#### Text
 
 |Structure          |Description                                                 |Value                                                                         |Depth|
 |-------------------|------------------------------------------------------------|------------------------------------------------------------------------------|-----|
@@ -333,7 +337,7 @@ SHAPE-->
 |inline-format      |インラインスタイルの許可                                    |**_false_**, true                                                             |0    |
 |text               |テキスト内容が保持されている配列であり、要素数 == 行数となる|Array                                                                         |0    |
 
-### Image Block
+#### Image Block
 
 |Structure          |Description           |Value                                                                         |Condition|Depth|
 |-------------------|----------------------|------------------------------------------------------------------------------|---------|-----|
@@ -341,7 +345,7 @@ SHAPE-->
 |position-y         |box内の縦方向の配置   |**_BLANK (=top)_**, top, center, bottom                                       |         |0    |
 |box                |描画時の領域を表す情報|{<br>"x": number,<br>"y": number,<br>"width": number,<br>"height": number<br>}|         |0    |
 
-### Text Block
+#### Text Block
 
 |Structure          |Description                              |Value                                                                         |Condition                  |Depth|
 |-------------------|-----------------------------------------|------------------------------------------------------------------------------|---------------------------|-----|
@@ -361,20 +365,20 @@ SHAPE-->
 |number             |[数値関連の書式設定を参照](#number)      |                                                                              |type == 'number' のみ存在  |2    |
 |padding            |[文字詰め関連の書式設定を参照](#padding) |                                                                              |type == 'padding' のみ存在 |2    |
 
-#### Datetime
+##### Datetime
 
 |Structure          |Description|Value            |Condition                  |Depth|
 |-------------------|-----------|-----------------|---------------------------|-----|
 |format             |書式       |**_BLANK_**, ANY |type == 'datetime' のみ存在|3    |
 
-#### Number
+##### Number
 
 |Structure          |Description     |Value            |Condition                  |Depth|
 |-------------------|----------------|-----------------|---------------------------|-----|
 |delimiter          |カンマ区切り設定|**_BLANK_**, ANY |type == 'number' のみ存在  |3    |
 |precision          |小数点書式設定  |**_0_**, NUMBER  |type == 'number' のみ存在  |3    |
 
-#### Padding
+##### Padding
 
 |Structure          |Description |Value            |Condition                  |Depth|
 |-------------------|------------|-----------------|---------------------------|-----|
@@ -382,7 +386,7 @@ SHAPE-->
 |char               |字詰め文字  |**_0_**, NUMBER  |type == 'padding' のみ存在 |3    |
 |direction          |字詰め方向  |**_L_**, R       |type == 'padding' のみ存在 |3    |
 
-### List
+#### List
 
 |Structure          |Description                                               |Value            |Depth|
 |-------------------|----------------------------------------------------------|-----------------|-----|
@@ -402,7 +406,7 @@ SHAPE-->
 |tag                |SVGタグ名g固定                                            |                 |1    |
 |attrs              |SVGタグの属性(空)                                         |                 |1    |
 
-#### Header
+##### Header
 
 |Structure          |Description                           |Value            |Depth|
 |-------------------|--------------------------------------|-----------------|-----|
@@ -411,7 +415,7 @@ SHAPE-->
 |content            |SVGレイアウト( Shape Structure 要変換)|**_BLANK_**, ANY |2    |
 |attrs              |SVGタグの属性                         |                 |2    |
 
-#### Page Header
+##### Page Header
 
 |Structure          |Description                           |Value            |Depth|
 |-------------------|--------------------------------------|-----------------|-----|
@@ -420,7 +424,7 @@ SHAPE-->
 |content            |SVGレイアウト( Shape Structure 要変換)|**_BLANK_**, ANY |2    |
 |attrs              |SVGタグの属性                         |                 |2    |
 
-#### Detail
+##### Detail
 
 |Structure          |Description                           |Value            |Depth|
 |-------------------|--------------------------------------|-----------------|-----|
@@ -430,7 +434,7 @@ SHAPE-->
 |tag                |SVGコンテナタグg固定                  |                 |2    |
 |content            |SVGレイアウト( Shape Structure 要変換)|**_BLANK_**, ANY |2    |
 
-#### Page Footer
+##### Page Footer
 
 |Structure          |Description                            |Value            |Depth|
 |-------------------|---------------------------------------|-----------------|-----|
@@ -440,7 +444,7 @@ SHAPE-->
 |tag                |SVGコンテナタグg固定                   |                 |2    |
 |content            |SVGレイアウト( Shape Structure 要変換) |**_BLANK_**, ANY |2    |
 
-#### Footer
+##### Footer
 
 |Structure          |Description                            |Value            |Depth|
 |-------------------|---------------------------------------|-----------------|-----|
@@ -450,7 +454,7 @@ SHAPE-->
 |tag                |SVGコンテナタグg固定                   |                 |2    |
 |content            |SVGレイアウト( Shape Structure 要変換) |**_BLANK_**, ANY |2    |
 
-### Page Number
+#### Page Number
 
 |Structure          |Description           |Value                                                                         |Depth|
 |-------------------|----------------------|------------------------------------------------------------------------------|-----|
@@ -458,3 +462,23 @@ SHAPE-->
 |format             |書式                  |**_BLANK_**, ANY                                                              |0    |
 |overflow           |溢れたときの処理方法  |**_BLANK (=truncate)_**, truncate, fit, expand                                |0    |
 |target             |カウント対象          |**_BLANK (=report)_**, List ID                                                |0    |
+
+## LAYOUT
+
+* SHAPEと競合しないように区別するための情報
+  * IDが設定されている図形のみ作成する
+
+### Rules
+
+|Structure                           |Description                           |
+|------------------------------------|--------------------------------------|
+|`<!--LAYOUT`                        |定義領域の開始                        |
+|`<g or rect or ellipse or line ...>`|ShapeのLayout定義 (オリジナルそのまま)|
+|`LAYOUT-->`                         |定義領域の終了                        |
+
+**example**
+```
+<!--LAYOUT<g class=\"s-tblock\" ... >...</g>LAYOUT-->
+```
+
+* 実際は、`<!--LAYOUT...LAYOUT-->`中に一切の改行を含めない
