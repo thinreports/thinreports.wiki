@@ -1,6 +1,6 @@
 ## What is Thinreports?
 
-Thinreports is an open source report tool for Ruby.
+Thinreports is an open source report generating tool for Ruby.
 Please see [**README**](https://github.com/thinreports/thinreports/blob/master/README.md) and [Official Site](http://www.thinreports.org) for further details.
 
 ## Contributing to Thinreports
