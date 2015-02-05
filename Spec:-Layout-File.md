@@ -54,7 +54,7 @@ Since `0.6.0.pre3`:
 | page         | [Attributes for Page settings ](#config-page-attributes) | Hash | No | config |
 | svg          | [[Layout (SVG) and Shapes|Spec: Layout File: SVG and Shapes]] | String | No ||
 | state        | Last states of Editor | Hash | No ||
-| layout-guide | [Attributes for position of Layout Guide](#state-each-layout-guide-attributes) | Array | No | state |
+| layout-guide | [Attributes for position of Layout Guide](#state-attributes-for-layout-guide) | Array | No | state |
 
 ### Config: Page Attributes
 
@@ -69,7 +69,7 @@ Since `0.6.0.pre3`:
 | margin-left   | Left margin       | Float(0.0)                                         | No |
 | margin-right  | Right margin      | Float(0.0)                                         | No |
 
-### State: Each Layout Guide Attributes
+### State: Attributes for each Layout Guide
 
 | Attribute | Description        | Type of Value | Allow Blank |
 | --------- | ------------------ | ------------- | :---------: |
