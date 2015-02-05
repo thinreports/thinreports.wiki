@@ -8,19 +8,12 @@ Please see [**README**](https://github.com/thinreports/thinreports/blob/master/R
   * **[[Contributing to Thinreports|How to: Contributing to Thinreports]]**
   * **[[Contributing to Thinreports (In Japanese)|How to: Contributing to Thinreports ja]]**
 
-## Development Notes
+## Internal Specification
 
-### Specifications
-
-#### Editor
-
-* Output File
-  * [[Layout Document Structure|Spec: Layout Document Structure]]
-  * [[Layout File Structure|Spec: Layout File Structure]]
-    * [[Shape structure of the Layout File|Spec: Layout Shape Structure]]
-* Internal
-  * [[SVG Object Structure|Spec: SVG Object Structure]]
-    * [[Text Base Line|Spec: Text Base Line]]
-  * [[Key Event|Spec:-Key-Event]]
-* UI
-  * [[Property|Spec: Property UI]]
+  * [[Layout File .tlf|Spec: Layout File]]
+  * Editor
+    * [[Layout Specification File|Spec: Editor: Layout Specification File]]
+    * [[Shape in SVG|Spec: Editor: Shape in SVG]]
+    * [[Text in SVG|Spec: Editor: Text in SVG]]
+    * [[UI: Key Events|Spec: Editor: UI: Key Events]]
+    * [[UI: Property of Shape|Spec: Editor: UI: Property of Shape]]
