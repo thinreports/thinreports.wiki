@@ -1,21 +1,17 @@
 ## File
 
-|Attribute   |Value           |
-|------------|----------------|
-|Content Type|application/json|
-|Encoding    |utf8            |
+| Content Type     | Encoding       | Extension Name |
+| ---------------- | -------------- | -------------- |
+| application/json | UTF8           | `.tlf`         |
 
-## Structures
+## Structure
 
-```javascript
+```json
 {
   "version":           "0.0.0",
   "finger-print":      "number",
   "config": {
     "title":           "商品伝票一覧",
-    "option": {
-
-    },
     "page": {
       "paper-type":    "A4",
       "width":         "000",
@@ -34,51 +30,48 @@
 }
 ```
 
-### Deprecation
+### Deprecated Attributes
 
-**Since `0.8.0`**
+Since `0.8.0`:
+  * `config: option`
 
-* `config: option`
+Since `0.7.0`:
+  * `config: option: pxd`
 
-**Since `0.7.0`**
+Since `0.6.0.pre3`:
+  * `updated-at`
+  * `built-at`
+  * `encoding`
 
-* `config: option: pxd`
+## Attributes
 
-**Since `0.6.0.pre3`**
+| Attribute    | Description | Type of Value | Required | Parent |
+| ------------ | ----------- | ------------- | :------: | ------ |
+| version      | 直近の編集に使われた Editor のバージョン | Number | Yes ||
+| finger-print | レイアウト定義とページ設定値を結合したデータのハッシュ値 | String | Yes ||
+| config       | レイアウト設定を格納 | Hash | Yes ||
+| title        | ページタイトル   | String | No | config |
+| page         | [ページ設定を格納](#config-page-attributes) | Hash | Yes | config |
+| svg          | [[レイアウト（SVG）とシェイプ情報|Spec: Layout File: SVG and Shapes]] | String | Yes ||
+| state        | 直近の Editor の状態を格納 | Hash | No ||
+| layout-guide | [レイアウトガイドの位置情報](#state-each-layout-guide-attributes) | Array | No | state |
 
-* `updated-at`
-* `built-at`
-* `encoding`
+### Config: Page Attributes
 
-## Description
+| Attribute     | Description  | Type of Value | Required |
+| ------------- | -------------| ------------- | :------: |
+| paper-type    | 用紙サイズ     | "A4","A3","B4","B5","B4_ISO","B5_ISO","user" | Yes |
+| width         | 用紙幅 (px)   | ""(default),Float(0.0) | paper-type == "user" |
+| height        | 用紙高さ (px) | ""(default),Float(0.0) | paper-type == "user" |
+| orientation   | 用紙の向き     | "landscape","portrait" | Yes |
+| margin-top    | 用紙の上余白   | Float(0.0) | Yes |
+| margin-bottom | 用紙の下余白   | Float(0.0) | Yes |
+| margin-left   | 用紙の左余白   | Float(0.0) | Yes |
+| margin-right  | 用紙の右余白   | Float(0.0) | Yes |
 
-|Structure    |Description                                    |Value|Condition                                                          |Depth|
-|-------------|-----------------------------------------------|-----|-------------------------------------------------------------------|-----|
-|version      |作成/更新時のEditor Version                    |     |新しいEditor Versionで編集、保存された場合のみ、versionを上書きする|0    |
-|finger-print |キャンバス + ページ設定のHash値                |     |                                                                   |0    |
-|config       |レイアウトの設定情報                           |     |                                                                   |0    |
-|title        |帳票のタイトル                                 |     |                                                                   |1    |
-|page         |[Page設定を参照](#page)                        |     |                                                                   |1    |
-|svg          |[[Spec: Layout Shape Structure]] を参照        |     |                                                                   |0    |
-|state        |状態の保存                                     |     |                                                                   |0    |
-|layout-guide |[レイアウトガイド情報を参照](#layout-guide)    |Array|                                                                   |1    |
+### State: Each Layout Guide Attributes
 
-### Page
-
-|Structure    |Description  |Value                               |Condition|Depth|
-|-------------|-------------|------------------------------------|---------|-----|
-|paper-type   |用紙サイズ   |A4, A3, B4, B5, B4_ISO, B5_ISO, user|         |2    |
-|width        |用紙幅 (px)  |**_BLANK_** , number                |userのみ |2    |
-|height       |用紙高さ (px)|**_BLANK_** , number                |userのみ |2    |
-|orientation  |用紙の向き   |landscape, portrait                 |         |2    |
-|margin-top   |用紙の上余白 |                                    |         |2    |
-|margin-bottom|用紙の下余白 |                                    |         |2    |
-|margin-left  |用紙の左余白 |                                    |         |2    |
-|margin-right |用紙の右余白 |                                    |         |2    |
-
-### Layout Guide
-
-|Structure    |Description                  |Value |Condition|Depth|
-|-------------|-----------------------------|------|---------|-----|
-|type         |レイアウトガイドの種類(横/縦)|x, y  |         |2    |
-|position     |レイアウトガイドの位置       |number|         |2    |
+| Attribute | Description | Type of Value | Required |
+| --------- | ----------- | ------------- | :------: |
+| type      | レイアウトガイドの種類 | "x","y" | Yes |
+| position  | レイアウトガイドの位置 | Float(0.0) | Yes |
