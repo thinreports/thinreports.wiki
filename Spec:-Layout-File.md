@@ -9,23 +9,23 @@
 ```json
 {
   "version":           "0.0.0",
-  "finger-print":      "number",
+  "finger-print":      000,
   "config": {
-    "title":           "商品伝票一覧",
+    "title":           "Report Title",
     "page": {
       "paper-type":    "A4",
-      "width":         "000",
-      "height":        "000",
+      "width":         0.0,
+      "height":        0.0,
       "orientation":   "landscape",
-      "margin-top":    "20",
-      "margin-bottom": "20",
-      "margin-left":   "20",
-      "margin-right":  "20",
+      "margin-top":    0.0,
+      "margin-bottom": 0.0,
+      "margin-left":   0.0,
+      "margin-right":  0.0,
     }
   },
-  "svg": "<svg ...><g class=\"canvas\">...</g></svg>",
+  "svg": "<svg><g class=\"canvas\">...</g></svg>",
   "state": {
-    "layout-guide": [{"type": "x", "position": 100},,,],
+    "layout-guide": [{ "type": "x", "position": 0.0 },,,],
   }
 }
 ```
@@ -45,33 +45,33 @@ Since `0.6.0.pre3`:
 
 ## Attributes
 
-| Attribute    | Description | Type of Value | Required | Parent |
-| ------------ | ----------- | ------------- | :------: | ------ |
-| version      | 直近の編集に使われた Editor のバージョン | Number | Yes ||
-| finger-print | レイアウト定義とページ設定値を結合したデータのハッシュ値 | String | Yes ||
-| config       | レイアウト設定を格納 | Hash | Yes ||
-| title        | ページタイトル   | String | No | config |
-| page         | [ページ設定を格納](#config-page-attributes) | Hash | Yes | config |
-| svg          | [[レイアウト（SVG）とシェイプ情報|Spec: Layout File: SVG and Shapes]] | String | Yes ||
-| state        | 直近の Editor の状態を格納 | Hash | No ||
-| layout-guide | [レイアウトガイドの位置情報](#state-each-layout-guide-attributes) | Array | No | state |
+| Attribute    | Description | Type of Value | Allow Blank | Parent |
+| ------------ | ----------- | ------------- | :---------: | ------ |
+| version      | Version of Editor which was used on last editing | Number | No ||
+| finger-print | Hashed value of the data containing Layout definition and Layout settings | String | No ||
+| config       | Attributes for Layout settings | Hash | No ||
+| title        | Report title   | String | Yes | config |
+| page         | [Attributes for Page settings ](#config-page-attributes) | Hash | No | config |
+| svg          | [[Layout (SVG) and Shapes|Spec: Layout File: SVG and Shapes]] | String | No ||
+| state        | Last states of Editor | Hash | No ||
+| layout-guide | [Attributes for position of Layout Guide](#state-each-layout-guide-attributes) | Array | No | state |
 
 ### Config: Page Attributes
 
-| Attribute     | Description  | Type of Value | Required |
-| ------------- | -------------| ------------- | :------: |
-| paper-type    | 用紙サイズ     | "A4","A3","B4","B5","B4_ISO","B5_ISO","user" | Yes |
-| width         | 用紙幅 (px)   | ""(default),Float(0.0) | paper-type == "user" |
-| height        | 用紙高さ (px) | ""(default),Float(0.0) | paper-type == "user" |
-| orientation   | 用紙の向き     | "landscape","portrait" | Yes |
-| margin-top    | 用紙の上余白   | Float(0.0) | Yes |
-| margin-bottom | 用紙の下余白   | Float(0.0) | Yes |
-| margin-left   | 用紙の左余白   | Float(0.0) | Yes |
-| margin-right  | 用紙の右余白   | Float(0.0) | Yes |
+| Attribute     | Description       | Type of Value                                      | Allow Blank |
+| ------------- | ----------------- | -------------------------------------------------- | :---------: |
+| paper-type    | Paper size        | "A4", "A3", "B4", "B5", "B4_ISO", "B5_ISO", "user" | No |
+| width         | Paper width (px)  | "", Float(0.0)                                     | If paper-type is "user" then No else Yes |
+| height        | Paper height (px) | "", Float(0.0)                                     | If paper-type is "user" then No else Yes |
+| orientation   | Paper orientation | "landscape", "portrait"                            | No |
+| margin-top    | Top margin        | Float(0.0)                                         | No |
+| margin-bottom | Bottom margin     | Float(0.0)                                         | No |
+| margin-left   | Left margin       | Float(0.0)                                         | No |
+| margin-right  | Right margin      | Float(0.0)                                         | No |
 
 ### State: Each Layout Guide Attributes
 
-| Attribute | Description | Type of Value | Required |
-| --------- | ----------- | ------------- | :------: |
-| type      | レイアウトガイドの種類 | "x","y" | Yes |
-| position  | レイアウトガイドの位置 | Float(0.0) | Yes |
+| Attribute | Description        | Type of Value | Allow Blank |
+| --------- | ------------------ | ------------- | :---------: |
+| type      | Direction of Guide | "x", "y"      | No |
+| position  | Position of Guide  | Float(0.0)    | No |
