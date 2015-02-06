@@ -13,7 +13,7 @@ Please see [**README**](https://github.com/thinreports/thinreports/blob/master/R
   * [[Layout File .tlf|Spec: Layout File]]
   * Editor
     * [[Layout Specification File|Spec: Editor: Layout Specification File]]
-    * [[Shape in SVG|Spec: Editor: Shape in SVG]]
+    * [[Shape Definition in SVG|Spec: Editor: Shape Definition in SVG]]
     * [[Text in SVG|Spec: Editor: Text in SVG]]
     * [[UI: Key Events|Spec: Editor: UI: Key Events]]
     * [[UI: Property of Shape|Spec: Editor: UI: Property of Shape]]
