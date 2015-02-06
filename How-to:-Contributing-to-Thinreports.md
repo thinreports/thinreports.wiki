@@ -11,6 +11,7 @@ If you have a bug or suggestions on Thinreports library such as [Editor](https:/
 
 Please see the Guides for each library for further details:
 
+  * [**Internal Specification**](https://github.com/thinreports/thinreports/wiki#internal-specification)
   * [**How to Contribute to Editor**](https://github.com/thinreports/thinreports-editor#contributing)
   * [**How to Contribute to Generator**](https://github.com/thinreports/thinreports-generator#contributing)
 
