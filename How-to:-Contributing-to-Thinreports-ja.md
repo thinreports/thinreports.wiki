@@ -11,6 +11,7 @@ Thinreports は今もこれからも無償で提供されます。Thinreports �
 
 詳細は、各ライブラリの説明をご覧ください。
 
+  * [**内部仕様**](https://github.com/thinreports/thinreports/wiki#internal-specification)
   * [**Editor に貢献する**](https://github.com/thinreports/thinreports-editor#contributing)
   * [**Generator に貢献する**](https://github.com/thinreports/thinreports-generator#contributing)
 
