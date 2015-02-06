@@ -59,15 +59,15 @@ Basic Shapes are Rectangle, Ellipse, Line, Text, Image.
 
 ### Image Block Section
 
-| ID | Display | Description |
-| -- | :-----: | ----------- |
-| id | Yes     |  |
+| ID  | Display | Description |
+| --- | :-----: | ----------- |
+| id  | Yes     |  |
 
 ### List Section
 
-| ID | Display | Page Break | Header | Page Footer | Footer | Description |
-| -- | :-----: | :--------: | :----: | :---------: | :----: | ----------- |
-| id | Yes     | Yes        | Yes    | Yes         | Yes    |  |
+| ID  | Display | Page Break | Header | Page Footer | Footer | Description |
+| --- | :-----: | :--------: | :----: | :---------: | :----: | ----------- |
+| id  | Yes     | Yes        | Yes    | Yes         | Yes    |  |
 
 ## Internal
 
