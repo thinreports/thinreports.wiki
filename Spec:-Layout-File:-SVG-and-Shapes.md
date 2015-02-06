@@ -1,6 +1,6 @@
 ## NOTE
 
-* This specification has been written about the svg in [[Spec:-Layout-File-Structure#structures]]
+* This specification has been written about the svg in [[Spec: Layout File#structures]]
 * `svg` の値としては `<svg>` タグと `<g class="canvas">` グループのみ保存する。
   * e.g. `"<svg ...><g class=\"canvas\"><!--SHAPE{ ... }SHAPE--><!--LAYOUT<rect ... ></rect>LAYOUT--></g></svg>"`
 
