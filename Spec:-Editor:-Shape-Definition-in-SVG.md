@@ -1,9 +1,9 @@
-## Notation rules for Attribute
+## Rules for Notation in this document
 
-|種類|仕様書上の書式|処理上の動作                                      |
-|----|:------------:|--------------------------------------------------|
-|必須|attr_name     |その初期値を持つ属性が必ず存在し、値の更新のみ行う|
-|条件|(attr_name)   |必要な場合のみ属性を付加し、不要な場合は削除する  |
+| Notation    | Rule                    | Internal Behavior |
+| ----------- | ----------------------- | ----------------- |
+| attr_name   | Required                | 値を持つ属性が必ず存在し、更新のみ許可される |
+| (attr_name) | Conditionally required  | 必要な場合のみ属性を付加し、不要な場合は削除する |
 
 ## Rect
 
