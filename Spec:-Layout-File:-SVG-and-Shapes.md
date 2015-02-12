@@ -1,54 +1,70 @@
-## NOTE
+## Introduction
 
-* This specification has been written about the svg in [[Spec: Layout File#structures]]
-* `svg` の値としては `<svg>` タグと `<g class="canvas">` グループのみ保存する。
-  * e.g. `"<svg ...><g class=\"canvas\"><!--SHAPE{ ... }SHAPE--><!--LAYOUT<rect ... ></rect>LAYOUT--></g></svg>"`
+This is description about specification of `svg` attribute in [[Layout File|Spec: Layout File]].
 
-## SHAPE
+## Summary
 
-* [Generator](https://github.com/thinreports/thinreports-generator) で利用する情報
-  * IDが設定されている図形のみ作成する
+* Contents of `<svg>` is set
+* Attributes of each Shape that was formatted in JSON, like `<!--SHAPE{...}SHAPE-->`, has been inserted over the source tag
+* Each Shape tag (Source tag) has been commented out like `<!--LAYOUT<rect></rect>LAYOUT-->`
 
-### Rules
+Example:
 
-|Structure                       |Description                           |
-|--------------------------------|--------------------------------------|
-|`<!--SHAPE{`                    |定義領域の開始                        |
-|`Section or Attribute`          |[Structureを参照](#structure)         |
-|`}SHAPE-->`                     |定義領域の終了                        |
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+  <g class="canvas">
+    <!--SHAPE{"type":"s-tblock","id":"single_line_right","display":"true", ... }SHAPE-->
+    <!--LAYOUT<g class="s-tblock" x-id="single_line_right"><rect class="s-tblock-box">...</g>LAYOUT-->
+  </g>
+</svg>
+```
 
+## `<!--LAYOUT{}-->`
+
+  * SVG tags of each Shape
+  * Only Shape that ID is set
+
+### Syntax
+
+```
+<!--LAYOUT<g x-id="foo">...</g>LAYOUT-->
+```
+
+## `<!--SHAPE{}SHAPE-->`
+
+  * Attributes for each Shape that was formatted in JSON
+  * Only attribute that are used in [Generator](https://github.com/thinreports/thinreports-generator)
+  * Only Shape that ID is set
+
+### Syntax
+
+```
+<!--SHAPE{"id":"foo",...}SHAPE-->
+```
 
 ### Level
 
-|Structure   |Description|
-|:-----------|:----------|
-|<!--SHAPE{  |Top level  |
-|<!---SHAPE{ |2nd level  |
-|<!----SHAPE{|3rd level  |
+| Syntax         | Level |
+| -------------- | :---: |
+| `<!--SHAPE{`   |   1   |
+| `<!---SHAPE{`  |   2   |
+| `<!----SHAPE{` |   3   |
 
-**example**
+Example:
+
 ```
-<!--SHAPE{        # Top level
-  <!---SHAPE{     # 2nd level
-    <!----SHAPE{  # 3rd level
+<!--SHAPE{        # Lv.1
+  <!---SHAPE{     # Lv.2
+    <!----SHAPE{  # Lv.3
       :
     }SHAPE---->
   }SHAPE--->
 }SHAPE-->
 ```
 
-* 実際は、`<!--SHAPE{ ... }SHAPE-->`中に一切の改行を含めない
+**NOTE:** Must not contain a line break.
 
-### Structure
-
-#### Rules
-
-|Name     |Structure             |不要な場合        |条件                   |
-|---------|----------------------|------------------|-----------------------|
-|Section  |"section-name": { … }|"section_name": {}|Section自体が不要なとき|
-|Attribute|"attribute-name":"…" |None              |値 = Null or undefined |
-
-#### Basic
+### Basic Shapes
 
 ```javascript
 <!--SHAPE
@@ -462,23 +478,3 @@ SHAPE-->
 |format             |書式                  |**_BLANK_**, ANY                                                              |0    |
 |overflow           |溢れたときの処理方法  |**_BLANK (=truncate)_**, truncate, fit, expand                                |0    |
 |target             |カウント対象          |**_BLANK (=report)_**, List ID                                                |0    |
-
-## LAYOUT
-
-* SHAPEと競合しないように区別するための情報
-  * IDが設定されている図形のみ作成する
-
-### Rules
-
-|Structure                           |Description                           |
-|------------------------------------|--------------------------------------|
-|`<!--LAYOUT`                        |定義領域の開始                        |
-|`<g or rect or ellipse or line ...>`|ShapeのLayout定義 (オリジナルそのまま)|
-|`LAYOUT-->`                         |定義領域の終了                        |
-
-**example**
-```
-<!--LAYOUT<g class=\"s-tblock\" ... >...</g>LAYOUT-->
-```
-
-* 実際は、`<!--LAYOUT...LAYOUT-->`中に一切の改行を含めない
