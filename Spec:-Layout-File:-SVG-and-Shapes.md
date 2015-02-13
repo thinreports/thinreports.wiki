@@ -264,30 +264,30 @@ SHAPE-->
 | format        | Attributes for simple text formatting |                 |  |
 | base          | String for basic format. `{value}` mark will be replaced by the raw value | "" (defalt), String | format |
 | type          | Type of custom format           | "" (This is means that the format is disabled), datetime, number, padding | format |
-|datetime           |[日付時刻関連の書式設定を参照](#datetime)|                                                                              |type == 'datetime' のみ存在|2    |
-|number             |[数値関連の書式設定を参照](#number)      |                                                                              |type == 'number' のみ存在  |2    |
-|padding            |[文字詰め関連の書式設定を参照](#padding) |                                                                              |type == 'padding' のみ存在 |2    |
+| datetime      | Attributes for datetime format. This section is only required when type is 'datetime' | See [Datetime Format](#datetime-format) | format |
+| number        | Attributes for number format. This section is only required when type is 'number' | See [Number Format](#number-format) | format |
+| padding       | Attributes for character-padding format. This section is only required when type is 'padding' | See [Character-padding Format](#character-padding-format) | format |
 
-##### Datetime
+##### Datetime Format
 
-|Structure          |Description|Value            |Condition                  |Depth|
-|-------------------|-----------|-----------------|---------------------------|-----|
-|format             |書式       |**_BLANK_**, ANY |type == 'datetime' のみ存在|3    |
+| Attribute | Description      | Available Values  | Parent | 
+| --------- | ---------------- | ----------------- | :----: |
+| format    | Datetime format  | String. See [Time#strftime of ruby](http://ruby-doc.org//core-2.2.0/Time.html#method-i-strftime) for further available formats | datetime |
 
-##### Number
+##### Number Format
 
-|Structure          |Description     |Value            |Condition                  |Depth|
-|-------------------|----------------|-----------------|---------------------------|-----|
-|delimiter          |カンマ区切り設定|**_BLANK_**, ANY |type == 'number' のみ存在  |3    |
-|precision          |小数点書式設定  |**_0_**, NUMBER  |type == 'number' のみ存在  |3    |
+| Attribute | Description          | Available Values    | Parent | 
+| --------- | -------------------- | ------------------- | :----: |
+| delimiter | Delimiter            | String              | number |
+| precision | Precision of decimal | 0 (default), Number | number |
 
-##### Padding
+##### Character-padding Format
 
-|Structure          |Description |Value            |Condition                  |Depth|
-|-------------------|------------|-----------------|---------------------------|-----|
-|length             |字詰めの長さ|**_0_**, NUMBER  |type == 'padding' のみ存在 |3    |
-|char               |字詰め文字  |**_0_**, NUMBER  |type == 'padding' のみ存在 |3    |
-|direction          |字詰め方向  |**_L_**, R       |type == 'padding' のみ存在 |3    |
+| Attribute | Description                  | Available Values      | Parent  | 
+| --------- | ---------------------------- | --------------------- | :-----: |
+| length    | Character length for padding | 0 (default), Number   | padding |
+| char      | Character for padding        | "0" (default), String | padding |
+| direction | Direction of paddin          | "L" (default), "R"    | padding |
 
 ### Spec of: List
 
@@ -366,72 +366,71 @@ SHAPE-->
 SAHPE-->
 ```
 
-
-|Structure          |Description                                               |Value            |Depth|
-|-------------------|----------------------------------------------------------|-----------------|-----|
-|content-height     |有効な高さ（全体の高さ－ヘッダーの高さ）                  |NUMBER           |0    |
-|page-break         |改ページ対象                                              |**_true_**, false|0    |
-|header-enabled     |ヘッダーの有無                                            |**_true_**, false|0    |
-|page-header-enabled|ページヘッダーの有無                                      |**_true_**, false|0    |
-|page-footer-enabled|ページフッターの有無                                      |**_true_**, false|0    |
-|footer-enabled     |フッターの有無                                            |**_true_**, false|0    |
-|header             |[ヘッダー情報を参照](#header)                             |                 |0    |
-|page-header        |[ページヘッダー情報を参照](#page-header)                    |                 |0    |
-|detail             |[詳細部を参照](#detail)                                   |                 |0    |
-|page-footer        |[ページフッター（各ページの末尾に表示）を参照](#page-footer)|                 |0    |
-|footer             |[リストフッター（最終行の末尾に表示）を参照](#footer)      |                 |0    |
-|sections           |未実装                                                    |                 |0    |
-|svg                |帳票Parse時に作成される実際のSVG定義                      |                 |0    |
-|tag                |SVGタグ名g固定                                            |                 |1    |
-|attrs              |SVGタグの属性(空)                                         |                 |1    |
+| Attribute           | Description                     | Available Values      | Parent |
+| ------------------- | ------------------------------- | --------------------- | :----: |
+| content-height      | Height of whole list - Height of header | Float |  |
+| page-break          | If true, automatic page break is enabled | true (default), false |  |
+| header-enabled      | If true, header is visible      | true (default), false |  |
+| page-header-enabled | If true, page header is visible | true (default), false |  |
+| page-footer-enabled | If true, page footer is visible | true (default), false |  |
+| footer-enabled      | If true, footer is visible      | true (default), false |  |
+| header              | Header section                  | See [Header](#header) |  |
+| page-header         | Page Header section             | See [Page Header](#page-header) |  |
+| detail              | Body section of list            | See [Detail](#detail) |  |
+| page-footer         | Page Footer section             | See [Page Footer](#page-footer) |  |
+| footer              | Footer section                  | See [Footer](#footer) |  |
+| sections            | Custom sections (Currentry not plemented) |             |  |
 
 ##### Header
 
-|Structure          |Description                           |Value            |Depth|
-|-------------------|--------------------------------------|-----------------|-----|
-|svg                |SVG                                   |                 |1    |
-|tag                |SVGコンテナタグg固定                  |                 |2    |
-|content            |SVGレイアウト( Shape Structure 要変換)|**_BLANK_**, ANY |2    |
-|attrs              |SVGタグの属性                         |                 |2    |
+| Attribute           | Description                     | Available Values      | Parent |
+| ------------------- | ------------------------------- | --------------------- | :----: |
+| svg                 | Minimum required SVG attributes |                       | header | 
+| tag                 | "g" (This is fixed)             | "g"                   | header |
+| content             | Child SVG elements              |                       | header | 
+| attrs               | Key-value of each attribute     |                       | header |
 
 ##### Page Header
 
-|Structure          |Description                           |Value            |Depth|
-|-------------------|--------------------------------------|-----------------|-----|
-|svg                |SVG                                   |                 |1    |
-|tag                |SVGコンテナタグg固定                  |                 |2    |
-|content            |SVGレイアウト( Shape Structure 要変換)|**_BLANK_**, ANY |2    |
-|attrs              |SVGタグの属性                         |                 |2    |
+| Attribute           | Description                     | Available Values      | Parent |
+| ------------------- | ------------------------------- | --------------------- | :----: |
+| svg                 | Minimum required SVG attributes |                       | page-header | 
+| tag                 | "g" (This is fixed)             | "g"                   | page-header |
+| content             | Child SVG elements              |                       | page-header | 
+| attrs               | Key-value of each attribute     |                       | page-header |
 
 ##### Detail
 
-|Structure          |Description                           |Value            |Depth|
-|-------------------|--------------------------------------|-----------------|-----|
-|height             |一行の高さ                            |NUMBER           |1    |
-|translate          |現在のTranslate情報                   |NUMBER           |1    |
-|svg                |SVG                                   |                 |1    |
-|tag                |SVGコンテナタグg固定                  |                 |2    |
-|content            |SVGレイアウト( Shape Structure 要変換)|**_BLANK_**, ANY |2    |
+| Attribute           | Description                     | Available Values      | Parent |
+| ------------------- | ------------------------------- | --------------------- | :----: |
+| height              | Row height                      | Float                 | detail |
+| translate           | Position of inserting           | Float                 | detail |
+| svg                 | Minimum required SVG attributes |                       | detail |
+| tag                 | "g" (This is fixed)             | "g"                   | detail |
+| content             | Child SVG elements              |                       | detail | 
+| attrs               | Key-value of each attribute     |                       | detail |
 
 ##### Page Footer
 
-|Structure          |Description                            |Value            |Depth|
-|-------------------|---------------------------------------|-----------------|-----|
-|height             |高さ(Pixel)                            |NUMBER           |1    |
-|translate          |一行目の底辺に位置するようなtranslate値|NUMBER           |1    |
-|svg                |SVG                                    |                 |1    |
-|tag                |SVGコンテナタグg固定                   |                 |2    |
-|content            |SVGレイアウト( Shape Structure 要変換) |**_BLANK_**, ANY |2    |
+| Attribute           | Description                     | Available Values      | Parent |
+| ------------------- | ------------------------------- | --------------------- | :----: |
+| height              | Row height                      | Float                 | page-footer |
+| translate           | Position of inserting           | Float                 | page-footer |
+| svg                 | Minimum required SVG attributes |                       | detail |
+| tag                 | "g" (This is fixed)             | "g"                   | detail |
+| content             | Child SVG elements              |                       | detail | 
+| attrs               | Key-value of each attribute     |                       | detail |
 
 ##### Footer
 
-|Structure          |Description                            |Value            |Depth|
-|-------------------|---------------------------------------|-----------------|-----|
-|height             |高さ(Pixel)                            |NUMBER           |1    |
-|translate          |一行目の底辺に位置するようなtranslate値|NUMBER           |1    |
-|svg                |SVG                                    |                 |1    |
-|tag                |SVGコンテナタグg固定                   |                 |2    |
-|content            |SVGレイアウト( Shape Structure 要変換) |**_BLANK_**, ANY |2    |
+| Attribute           | Description                     | Available Values      | Parent |
+| ------------------- | ------------------------------- | --------------------- | :----: |
+| height              | Row height                      | Float                 | footer |
+| translate           | Position of inserting           | Float                 | footer |
+| svg                 | Minimum required SVG attributes |                       | footer |
+| tag                 | "g" (This is fixed)             | "g"                   | footer |
+| content             | Child SVG elements              |                       | footer | 
+| attrs               | Key-value of each attribute     |                       | footer |
 
 #### Spec of: Page Number
 
@@ -461,9 +460,9 @@ SAHPE-->
 SHAPE-->
 ```
 
-|Structure          |Description           |Value                                                                         |Depth|
-|-------------------|----------------------|------------------------------------------------------------------------------|-----|
-|box                |描画時の領域を表す情報|{<br>"x": number,<br>"y": number,<br>"width": number,<br>"height": number<br>}|0    |
-|format             |書式                  |**_BLANK_**, ANY                                                              |0    |
-|overflow           |溢れたときの処理方法  |**_BLANK (=truncate)_**, truncate, fit, expand                                |0    |
-|target             |カウント対象          |**_BLANK (=report)_**, List ID                                                |0    |
+| Attribute           | Description                     | Available Values      | Parent |
+| ------------------- | ------------------------------- | --------------------- | :----: |
+| box                 | Bounds of box `{ "x": Float, "y": Float, "width": Float, "height": Float }` |  |
+| format              | Format of page number           | String                |  |
+| overflow            | Rendering rules for content overflows from its box | "" (Same as truncate), truncate, fit, expand |  |
+| target              | Target for counting             | "" (Same as report), "report", ID of list |  |
