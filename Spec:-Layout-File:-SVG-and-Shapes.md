@@ -93,10 +93,10 @@ SHAPE-->
 | id            | ID                               |                     | |
 | desc          | Description                      |                     | |
 | display       | Visibility                       | true (default), false | |
-| svg           | SVG Attributes                   |                     | |
+| svg           | Minimum required SVG attributes  |                     | |
 | tag           | SVG tag name                     |                     | svg |
 | attrs         | key-value of each attribute      |                     | svg |
-| svg_attr_name | Minimum necessary SVG attributes |                     | attrs |
+| svg_attr_name | SVG attributes                   |                     | attrs |
 
 ### Spec of: Static Image
 
@@ -105,13 +105,13 @@ SHAPE-->
 {
   "type": "s-image",
   "id": "image",
-  "desc": "説明",
+  "desc": "description ...",
   "display": "true",
   "background": "false",
   "svg": {
     "tag": "rect",
     "attrs": {
-      "svgAttrKey": [svgAttrValue],
+      "svg_attr_key": svg_attr_value,
            :
     }
   }
@@ -119,9 +119,9 @@ SHAPE-->
 SHAPE-->
 ```
 
-|Structure          |Description     |Value            |Depth|
-|-------------------|----------------|-----------------|-----|
-|background         |背景へ（未実装）|**_false_**, true|0    |
+| Attribute     | Description                                   | Available Values      | Parent |
+| ------------- | --------------------------------------------- | --------------------- | :----: |
+| background    | Set as background image (**Not implemented**) | false (default), true |        |
 
 ### Spec of: Static Text
 
@@ -145,7 +145,7 @@ SHAPE-->
   "svg": {
     "tag": "g",
     "attrs": {
-      "svgAttrKey": [svgAttrValue],
+      "svg_attr_key": svg_attr_value,
            :
     },
     "content": "",
@@ -154,14 +154,14 @@ SHAPE-->
 SHAPE-->
 ```
 
-|Structure          |Description                                                 |Value                                                                         |Depth|
-|-------------------|------------------------------------------------------------|------------------------------------------------------------------------------|-----|
-|content            |子要素                                                      |**_BLANK_**, ANY                                                              |1    |
-|line-height        |行間(一行の高さ)                                            |**_BLANK_**, NUMBER                                                           |0    |
-|valign             |box内の縦方向の配置                                         |**_BLANK (=top)_**, top, center, bottom                                       |0    |
-|box                |描画時の領域を表す情報                                      |{<br>"x": number,<br>"y": number,<br>"width": number,<br>"height": number<br>}|0    |
-|inline-format      |インラインスタイルの許可                                    |**_false_**, true                                                             |0    |
-|text               |テキスト内容が保持されている配列であり、要素数 == 行数となる|Array                                                                         |0    |
+| Attribute     | Description                      | Available Values    | Parent |
+| ------------- | -------------------------------- | ------------------- | :----: |
+| line-height   | Line height                      | "", Number          | |
+| valign        | Vertical align                   | "" (Same as top), top, center, bottom | |
+| box           | Bounds of box                    | Hash `{ "x": Float, "y": Float, "width": Float, "height": Float }` | |
+| inline-format | If true, inline format will be enabled (Available since 0.8) | false (default), true | |
+| text          | Text of each line                | Array `["foo", "bar"]` | |
+| content       | Child SVG elements               |                     | svg |
 
 ### Spec of: Image Block
 
@@ -183,7 +183,7 @@ SHAPE-->
   "svg": {
     "tag": "image",
     "attrs": {
-      "svgAttrKey": [svgAttrValue],
+      "svg_attr_key": svg_attr_value,
            :
     }
   }
@@ -191,11 +191,11 @@ SHAPE-->
 SHAPE-->
 ```
 
-|Structure          |Description           |Value                                                                         |Condition|Depth|
-|-------------------|----------------------|------------------------------------------------------------------------------|---------|-----|
-|position-x         |box内の横方向の配置   |**_BLANK (=left)_**, left, center, right                                      |         |0    |
-|position-y         |box内の縦方向の配置   |**_BLANK (=top)_**, top, center, bottom                                       |         |0    |
-|box                |描画時の領域を表す情報|{<br>"x": number,<br>"y": number,<br>"width": number,<br>"height": number<br>}|         |0    |
+| Attribute     | Description          | Available Values    | Parent |
+| ------------- | -------------------- | ------------------- | :----: |
+| position-x    | Horizontal position  | "" (Same as left), left, center, right | |
+| position-y    | Vertical position    | "" (Same as top), top, center, bottom  | |
+| box           | Bounds of box        | Hash `{ "x": Float, "y": Float, "width": Float, "height": Float }` |
 
 #### Spec of: Text Block
 
@@ -221,7 +221,7 @@ SHAPE-->
   },
   "inline-format": "false",
   "format": {
-    "base": "\ {value}",
+    "base": "Current date: {value}",
     "type": "datetime",
     "datetime": {
       "format": "%Y/%m/%d"
@@ -242,7 +242,7 @@ SHAPE-->
     "tag": "textArea",
     "content": "",
     "attrs": {
-      "svgAttrKey": [svgAttrValue],
+      "svg_attr_key": svg_attr_value,
            :
     }
   }
@@ -250,20 +250,20 @@ SHAPE-->
 SHAPE-->
 ```
 
-|Structure          |Description                              |Value                                                                         |Condition                  |Depth|
-|-------------------|-----------------------------------------|------------------------------------------------------------------------------|---------------------------|-----|
-|ref-id             |参照するTblockShapeID。                  |**_BLANK_**, ANY                                                              |                           |0    |
-|value              |デフォルト値                             |**_BLANK_**, ANY                                                              |                           |0    |
-|multiple           |複数行                                   |true, **_false_**                                                             |                           |0    |
-|line-height        |行間(一行の高さ)                         |**_BLANK_**, NUMBER                                                           |                           |0    |
-|valign             |box内の縦方向の配置                      |**_BLANK (=top)_**, top, center, bottom                                       |                           |0    |
-|overflow           |溢れたときの処理方法                     |**_BLANK (=truncate)_**, truncate, fit, expand                                |                           |0    |
-|word-wrap          |単語途中の改行設定                       |**_BLANK (=ja: none, en: break-word)_**, none, break-word                     |                           |0    |
-|box                |描画時の領域を表す情報                   |{<br>"x": number,<br>"y": number,<br>"width": number,<br>"height": number<br>}|                           |0    |
-|inline-format      |インラインスタイルの許可                 |**_false_**, true                                                             |                           |0    |
-|format             |簡易書式設定                             |                                                                              |                           |0    |
-|base               |基本書式 ※ `{value}` に値が埋め込まれる |**_BLANK_**, ANY                                                              |                           |1    |
-|type               |書式種別                                 |**_BLANK_**, datetime, number, padding                                        |                           |2    |
+| Attribute     | Description                     | Available Values    | Parent |
+| ------------- | ------------------------------- | ------------------- | :----: |
+| ref-id        | ID of the referenced Text-block | String              |  |
+| value         | Default value                   | String              |  |
+| multiple      | If true, will be rendered in Multiple-line mode | true, false (default) |  |
+| line-height   | Text line height                | "", Float           |  |
+| valign        | Vertical align                  | "" (Same as top), top, center, bottom |  |
+| overflow      | Rendering rules for content overflows from its box | "" (Same as truncate), truncate, fit, expand |  |
+| word-wrap     | Rendering rules for breaking line by words | "" (Same as [default setting each locale](https://github.com/thinreports/thinreports-editor/blob/master/src/locales/en.js#L20)), none, break-word |  |
+| box           | Bounds of box                   | Hash `{ "x": Float, "y": Float, "width": Float, "height": Float }` |  |
+| inline-format | If true, inline format will be enabled (Available since 0.8) | false (default), true |  |
+| format        | Attributes for simple text formatting |                 |  |
+| base          | String for basic format. `{value}` mark will be replaced by the raw value | "" (defalt), String | format |
+| type          | Type of custom format           | "" (This is means that the format is disabled), datetime, number, padding | format |
 |datetime           |[日付時刻関連の書式設定を参照](#datetime)|                                                                              |type == 'datetime' のみ存在|2    |
 |number             |[数値関連の書式設定を参照](#number)      |                                                                              |type == 'number' のみ存在  |2    |
 |padding            |[文字詰め関連の書式設定を参照](#padding) |                                                                              |type == 'padding' のみ存在 |2    |
@@ -453,7 +453,7 @@ SAHPE-->
   "target": "",
   "svg": {
     "attrs": {
-      "svgAttrKey": [svgAttrValue],
+      "svg_attr_key": svg_attr_value,
            :
     }
   }
