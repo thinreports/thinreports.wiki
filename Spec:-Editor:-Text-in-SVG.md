@@ -2,7 +2,7 @@
 
 ### Base Line(x, y)
 
-![text_baseline](https://cloud.githubusercontent.com/assets/943541/5936750/da67f858-a72a-11e4-9dbc-c66f6e387d2e.png)
+![text_baseline](https://cloud.githubusercontent.com/assets/943541/6344095/e4c04474-bc36-11e4-8728-7a52e2b49b8a.png)
 
 ### Align
 
