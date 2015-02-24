@@ -8,7 +8,7 @@
 
 ![svg-anchor](https://cloud.githubusercontent.com/assets/943541/5951125/e4f43c8e-a7a5-11e4-9d48-6438a933d30e.png)
 
-## ThinReports Text
+## Thinreports Text
 
 ### Base Line(top, left)
 
