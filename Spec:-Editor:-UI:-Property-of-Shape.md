@@ -41,7 +41,6 @@
 |複数行              |RW      |CHECK       |       |Boolean|true / false                                       |false         |                      |
 |溢れたとき          |RW      |SELECT      |       |String |truncate: 非表示 / fit: 縮小 / expand: 拡張        |truncate      |                      |
 |折り返し            |RW      |SELECT      |       |String |none: 領域に合わせる / break-word: 単語単位        |none          |                      |
-|インライン書式の許可|RW      |CHECK       |       |Boolean|true / false                                       |false         |                      |
 
 ### Simple Format
 
@@ -152,7 +151,6 @@
 |複数行              |      |      |    |○      |○           |                |      |        |        |          |
 |溢れたとき          |      |      |    |        |○           |                |      |        |        |○        |
 |折り返し            |      |      |    |        |○           |                |      |        |        |          |
-|インライン書式の許可|      |      |    |○      |○           |                |      |        |        |          |
 
 ### Simple Format
 
