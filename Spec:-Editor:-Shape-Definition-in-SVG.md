@@ -54,7 +54,6 @@
 |x-id                 |ShapeのID                     | **_BLANK_** , string                   |               |
 |x-desc               |Shapeの説明                   | **_BLANK_** , string                   |               |
 |kerning              |文字間隔                      |**_auto_** , number                     |               |
-|x-inline-format      |インラインスタイルの許可      |true,  **_false_**                      |               |
 |id                   |Shapeの内部識別ID             | "goog_000000000"                       |               |
 
 ### Text Line: `<text/>`
@@ -145,7 +144,6 @@
 |x-desc                      |Shapeの説明                   | **_BLANK_** , string                   |                   |                               |
 |kerning                     |文字間隔                      |**_auto_** , number                     |                   |                               |
 |x-overflow                  |溢れたテキストの処理方法      |**_truncate_** , fit, expand            |                   |                               |
-|x-inline-format             |インラインスタイルの許可      |true,  **_false_**                      |                   |                               |
 |id                          |Shapeの内部識別ID             | "goog_000000000"                       |                   |                               |
 
 ### Body: `<rect/>`
