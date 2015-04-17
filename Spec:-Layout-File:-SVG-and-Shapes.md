@@ -140,7 +140,6 @@ SHAPE-->
     "width": 100.0,
     "height": 100.0
   },
-  "inline-format": "false",
   "text":["hoge","foo"],
   "svg": {
     "tag": "g",
@@ -159,7 +158,6 @@ SHAPE-->
 | line-height   | Line height                      | "", Number          | |
 | valign        | Vertical align                   | "" (Same as top), top, center, bottom | |
 | box           | Bounds of box                    | Hash `{ "x": Float, "y": Float, "width": Float, "height": Float }` | |
-| inline-format | If true, inline format will be enabled (Available since 0.8) | false (default), true | |
 | text          | Text of each line                | Array `["foo", "bar"]` | |
 | content       | Child SVG elements               |                     | svg |
 
@@ -219,7 +217,6 @@ SHAPE-->
     "width": 100,
     "height": 100
   },
-  "inline-format": "false",
   "format": {
     "base": "Current date: {value}",
     "type": "datetime",
@@ -260,7 +257,6 @@ SHAPE-->
 | overflow      | Rendering rules for content overflows from its box | "" (Same as truncate), truncate, fit, expand |  |
 | word-wrap     | Rendering rules for breaking line by words | "" (Same as [default setting each locale](https://github.com/thinreports/thinreports-editor/blob/master/src/locales/en.js#L20)), none, break-word |  |
 | box           | Bounds of box                   | Hash `{ "x": Float, "y": Float, "width": Float, "height": Float }` |  |
-| inline-format | If true, inline format will be enabled (Available since 0.8) | false (default), true |  |
 | format        | Attributes for simple text formatting |                 |  |
 | base          | String for basic format. `{value}` mark will be replaced by the raw value | "" (defalt), String | format |
 | type          | Type of custom format           | "" (This is means that the format is disabled), datetime, number, padding | format |
