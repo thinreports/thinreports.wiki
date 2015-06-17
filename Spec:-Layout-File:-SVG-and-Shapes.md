@@ -133,6 +133,7 @@ SHAPE-->
   "desc": "description ...",
   "display": "true",
   "line-height": 20.0,
+  "line-height-ratio": 2.5,
   "valign": "top",
   "box":{
     "x": 100.0,
@@ -155,7 +156,8 @@ SHAPE-->
 
 | Attribute     | Description                      | Available Values    | Parent |
 | ------------- | -------------------------------- | ------------------- | :----: |
-| line-height   | Line height                      | "", Number          | |
+| line-height   | Line height                      | "", Float           | |
+| line-height-ratio | Line height ratio            | "", Float           | |
 | valign        | Vertical align                   | "" (Same as top), top, center, bottom | |
 | box           | Bounds of box                    | Hash `{ "x": Float, "y": Float, "width": Float, "height": Float }` | |
 | text          | Text of each line                | Array `["foo", "bar"]` | |
@@ -208,6 +210,7 @@ SHAPE-->
   "display": "true",
   "multiple": "false",
   "line-height": 20.0,
+  "line-height-ratio": 2.5,
   "valign": "top",
   "overflow": "truncate",
   "word-wrap": "break-word",
@@ -252,7 +255,8 @@ SHAPE-->
 | ref-id        | ID of the referenced Text-block | String              |  |
 | value         | Default value                   | String              |  |
 | multiple      | If true, will be rendered in Multiple-line mode | true, false (default) |  |
-| line-height   | Text line height                | "", Float           |  |
+| line-height   | Text line height                | "", Float           | |
+| line-height-ratio | Text line height ratio      | "", Float           | |
 | valign        | Vertical align                  | "" (Same as top), top, center, bottom |  |
 | overflow      | Rendering rules for content overflows from its box | "" (Same as truncate), truncate, fit, expand |  |
 | word-wrap     | Rendering rules for breaking line by words | "" (Same as [default setting each locale](https://github.com/thinreports/thinreports-editor/blob/master/src/locales/en.js#L20)), none, break-word |  |
