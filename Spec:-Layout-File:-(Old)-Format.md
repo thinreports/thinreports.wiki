@@ -1,6 +1,6 @@
 ----
 
-**This is specification of the deprecated old format. One of the latest format is [[here|Spec: Format for layout file]].**
+**This is specification of the deprecated old format. One of the latest format is [[here|Spec: Layout File: Format]].**
 
 ----
 
