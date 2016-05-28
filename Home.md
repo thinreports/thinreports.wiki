@@ -11,9 +11,11 @@ Please see [**README**](https://github.com/thinreports/thinreports/blob/master/R
 ## Internal Specification
 
   * [[Spec: Layout File: Format]]
-  * Editor
-    * [[Layout Specification File|Spec: Editor: Layout Specification File]]
-    * [[Shape Definition in SVG|Spec: Editor: Shape Definition in SVG]]
-    * [[Text in SVG|Spec: Editor: Text in SVG]]
-    * [[UI: Key Events|Spec: Editor: UI: Keybindings]]
-    * [[UI: Property of Shape|Spec: Editor: UI: Property of Shape]]
+
+### Editor
+
+  * [[Layout Specification File|Spec: Editor: Layout Specification File]]
+  * [[Shape Definition in SVG|Spec: Editor: Shape Definition in SVG]]
+  * [[Text in SVG|Spec: Editor: Text in SVG]]
+  * [[UI: Key Events|Spec: Editor: UI: Keybindings]]
+  * [[UI: Property of Shape|Spec: Editor: UI: Property of Shape]]
