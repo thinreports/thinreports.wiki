@@ -58,7 +58,7 @@ Since `0.6.0.pre3`:
 | config       | Attributes for Layout settings | Hash | No ||
 | title        | Report title   | String | Yes | config |
 | page         | [Attributes for Page settings ](#config-page-attributes) | Hash | No | config |
-| svg          | [[Layout (SVG) and Shapes|Spec: Layout File: SVG and Shapes]] | String | No ||
+| svg          | [[Layout (SVG) and Shapes|Spec: Layout File: (Old) Format for SVG and Shape]] | String | No ||
 | state        | Last states of Editor | Hash | No ||
 | layout-guide | [Attributes for position of Layout Guide](#state-attributes-for-each-layout-guide) | Array | No | state |
 
