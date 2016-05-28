@@ -10,7 +10,7 @@ Please see [**README**](https://github.com/thinreports/thinreports/blob/master/R
 
 ## Internal Specification
 
-  * [[Layout File .tlf|Spec: Layout File]]
+  * [[Format for layout file `.tlf`|Spec: Layout File]]
   * Editor
     * [[Layout Specification File|Spec: Editor: Layout Specification File]]
     * [[Shape Definition in SVG|Spec: Editor: Shape Definition in SVG]]
