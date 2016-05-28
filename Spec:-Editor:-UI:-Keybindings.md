@@ -1,5 +1,5 @@
 
-| Keystroke           | Event   | Action                  |
+| Keystroke          | Event   | Action                  |
 | ------------------- | ------- | ----------------------- |
 | `ctrl(cmd)-z`       | keydown | Undo                    |
 | `ctrl(cmd)-y`       | keydown | Redo                    |
