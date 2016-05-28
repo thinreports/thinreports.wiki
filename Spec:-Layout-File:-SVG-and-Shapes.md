@@ -1,6 +1,12 @@
+----
+
+**This is specification of the deprecated old format. One of the latest format is [[here|Spec: Layout File: Format]].**
+
+----
+
 ## Introduction
 
-This is description about specification of `svg` attribute in [[Layout File|Spec: Layout File]].
+This is description about specification of `svg` attribute in [[Layout File|Spec: Layout file: (Old) Format]].
 
 ## Summary
 
