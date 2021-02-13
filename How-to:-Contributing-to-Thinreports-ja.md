@@ -32,9 +32,9 @@ Thinreports の公式ドキュメントサイトは www.thinreports.org/document
   * [**Thinreports ドキュメントに貢献する**](https://github.com/thinreports/documentation#contributing-to-thinreports-documentation)
   * [**Thinreports Examples に貢献する**](https://github.com/thinreports/thinreports-examples)
 
-## メーリングリストで貢献する
+## 質問の投稿や質問に回答して貢献する
 
-Thinreports の公式メーリングリストは [こちら](https://groups.google.com/forum/?hl=ja#!forum/thinreports) にあります。まだメーリングリストに登録されていないなら、ぜひ登録をお願いします！
+Thinreports の公式コミュニティとして [GitHub Discussions](https://github.com/thinreports/thinreports/discussions) があります。
 
   * あなたの Thinreports に関する Tips やテクニックなどを投稿
   * Thinreports に関する質問を投稿
