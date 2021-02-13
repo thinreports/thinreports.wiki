@@ -34,7 +34,7 @@ Please see the following Guides for further details:
 
 ## Contributing to Discussion Group
 
-Thinreports official Discussion Group is [here](https://groups.google.com/forum/?hl=ja#!forum/thinreports). If you have not registered yet, please consider the registration!
+Thinreports official GitHub Discussions is [here](https://github.com/thinreports/thinreports/discussions). If you have not registered yet, please consider the registration!
 
   * Post your Tips or techniques of Thinreports
   * Post your questions about Thinreports
