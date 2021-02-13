@@ -32,9 +32,9 @@ Please see the following Guides for further details:
   * [**How to Contribute to Thinreports Documentation**](https://github.com/thinreports/documentation#contributing-to-thinreports-documentation)
   * [**How to Contribute to Thinreports Examples**](https://github.com/thinreports/thinreports-examples)
 
-## Contributing to Discussions
+## Contributing to join our GitHub Discussions
 
-Thinreports official GitHub Discussions is [here](https://github.com/thinreports/thinreports/discussions). If you have not registered yet, please consider the registration!
+We have [the official GitHub Discussions](https://github.com/thinreports/thinreports/discussions).
 
   * Post your Tips or techniques of Thinreports
   * Post your questions about Thinreports
