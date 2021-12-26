@@ -17,7 +17,7 @@ Please see the Guides for each library for further details:
 
 ## Contributing to Thinreports Documentation
 
-Thinreports official documentation is published at www.thinreports.org/documentation/. You can contribute in the following ways:
+Thinreports official documentation is published at www.thinreports.org. You can contribute in the following ways:
 
   * Thinreports Documentation
     * Report mistakes, post your suggestions
