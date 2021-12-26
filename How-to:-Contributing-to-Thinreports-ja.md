@@ -17,7 +17,7 @@ Thinreports は今もこれからも無償で提供されます。Thinreports �
 
 ## Thinreports ドキュメントへ貢献する
 
-Thinreports の公式ドキュメントサイトは www.thinreports.org/documentation/ で公開されています。このドキュメントサイトにも、以下のような方法で貢献することができます。
+Thinreports の公式ドキュメントサイトは www.thinreports.org で公開されています。このドキュメントサイトにも、以下のような方法で貢献することができます。
 
   * Thinreports ドキュメントサイト
     * 間違いの報告や提案の投稿
